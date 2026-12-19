@@ -1,0 +1,76 @@
+
+# Stock Portfolio Tracker
+
+# Dictionary containing stock names and prices
+stock_prices = {
+    "AAPL": 180,
+    "TSLA": 250,
+    "GOOGL": 140,
+    "MSFT": 400,
+    "AMZN": 190
+}
+
+total_investment = 0
+
+print("===== STOCK PORTFOLIO TRACKER =====")
+
+# Display available stocks
+print("\nAvailable Stocks:")
+for stock, price in stock_prices.items():
+    print(stock, ":", price)
+
+# Get number of stocks from user
+n = int(input("\nHow many stocks do you want to buy? "))
+
+# Store portfolio details
+portfolio = []
+
+# Take user input
+for i in range(n):
+    stock = input("\nEnter stock name: ").upper()
+
+    if stock in stock_prices:
+        quantity = int(input("Enter quantity: "))
+
+        if quantity > 0:
+            investment = stock_prices[stock] * quantity
+            total_investment += investment
+
+            portfolio.append(
+                [stock, quantity, stock_prices[stock], investment]
+            )
+
+            print("Investment:", investment)
+        else:
+            print("Quantity must be greater than zero.")
+    else:
+        print("Stock not available!")
+
+# Display portfolio
+print("\n===== YOUR PORTFOLIO =====")
+
+for item in portfolio:
+    print("Stock:", item[0])
+    print("Quantity:", item[1])
+    print("Price:", item[2])
+    print("Investment:", item[3])
+    print("--------------------")
+
+print("Total Investment Value:", total_investment)
+
+# Save result in a text file
+with open("portfolio.txt", "w") as file:
+    file.write("STOCK PORTFOLIO REPORT\n")
+    file.write("----------------------\n")
+
+    for item in portfolio:
+        file.write(
+            f"{item[0]} - Quantity: {item[1]}, "
+            f"Price: {item[2]}, Investment: {item[3]}\n"
+        )
+
+    file.write(
+        f"\nTotal Investment: {total_investment}\n"
+    )
+
+print("\nPortfolio saved successfully in portfolio.txt")
